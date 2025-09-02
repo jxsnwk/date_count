@@ -3,13 +3,14 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>魔術基盤</title>
-  <link rel="stylesheet" href="../kit/assets/css/font.css">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/data/bunkai.js"></script>
-  <script src="assets/js/kana.js"></script>
-  <script src="assets/js/inout.js"></script>
-  <script src="assets/js/app.js"></script>
+  <title>桃太郎</title>
+
+  <link rel="stylesheet" href="../../assets/kit/css/font.css">
+  <link rel="stylesheet" href="../../assets/kaidoku/css/style.css">
+  <script src="../../assets/kaidoku/data/momotaro.js"></script>
+  <script src="../../assets/kaidoku/js/kana.js"></script>
+  <script src="../../assets/kaidoku/js/inout.js"></script>
+  <script src="../../assets/kaidoku/js/app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       loadKanaSelectors('checkedOnly');
@@ -21,12 +22,23 @@
 
 <body>
   <div id="toast" style="display: none;"></div>
-  <h2>魔術基盤</h2>
+  <h2>桃太郎
+    <span class="help-icon">
+      ？
+      <span class="tooltip">
+        文字の読み仮名が1文字ずつ入力できるようになっています。<br>
+        入力内容が合っていた場合、他の同じ文字にも読み仮名が反映されます。<br>
+        50音表にも文字の表示が反映されます。<br>
+      </span>
+    </span>
+  </h2>
+
+
   <!-- トグルボタン（右上固定） -->
   <div id="panelToggleBtn" style="width:1rem; user-select: none; text-align: center;">☰</div>
   <!-- 50音表 -->
   <div id="floatingPanel">
-    <div id="kanaSelectors" class="kana-selector"></div>
+    <div id="kanaSelectors" class="kana-selector" data-checked="1" data-display="1"></div>
   </div>
 
   <div style="margin-bottom: 20px;">
@@ -58,6 +70,7 @@
       }
     });
   </script>
+
 </body>
 
 </html>

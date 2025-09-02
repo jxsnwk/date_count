@@ -8,8 +8,12 @@ const kanaKey = 'translationData_kanaChecked'; // 共通キー
 function loadKanaSelectors(mode = 'all') {
     const kanaArea = document.getElementById('kanaSelectors');
     kanaArea.innerHTML = '';
-    // kanaArea.style.display = 'inline-block';
-    kanaArea.style.display = 'none'; // 現状非表示設定
+    if (kanaArea.dataset.display == '1') {
+        kanaArea.style.display = 'inline-block';
+    } else {
+        kanaArea.style.display = 'none'; // 現状非表示設定
+    }
+
     kanaArea.style.fontSize = '16px';
     kanaArea.style.lineHeight = '1.4em';
     kanaArea.style.border = '1px solid #ddd';
@@ -123,64 +127,6 @@ function loadKanaSelectors(mode = 'all') {
 
 }
 
-// function loadKanaSelectors() {
-//     const kanaArea = document.getElementById('kanaSelectors');
-//     kanaArea.innerHTML = '';
-//     // kanaArea.style.display = 'inline-block';
-//     kanaArea.style.display = 'none'; // 現状非表示設定
-//     kanaArea.style.fontSize = '16px';
-//     kanaArea.style.lineHeight = '1.4em';
-//     kanaArea.style.border = '1px solid #ddd';
-//     kanaArea.style.padding = '10px';
-//     kanaArea.style.whiteSpace = 'pre';
-
-//     // 五十音の行ごとの文字列（空白は非選択スペース）
-//     const lines = [
-//         'ぱばだざがんわらやまはなたさかあ',
-//         'ぴびぢじぎ　　り　みひにちしきい',
-//         'ぷぶづずぐ　　るゆむふぬつすくう',
-//         'ぺべでぜげ　　れ　めへねてせけえ',
-//         'ぽぼどぞご　をろよもほのとそこお'
-//     ];
-
-//     // テーブルで整列させて表示
-//     const table = document.createElement('table');
-//     table.style.borderCollapse = 'collapse';
-
-//     lines.forEach(line => {
-//         const tr = document.createElement('tr');
-//         for (let char of line) {
-//             const td = document.createElement('td');
-//             td.style.border = '1px solid #ccc';
-//             td.style.padding = '4px 6px';
-//             td.style.textAlign = 'center';
-
-//             // 空白部分は背景色のみ設定し、チェックボックスはなし
-//             if (char === '　' || char === ' ') {
-//                 td.style.backgroundColor = '#f9f9f9';
-//             } else {
-//                 // チェックボックスとラベルを作成し、変更時にふりがな更新をトリガー
-//                 const label = document.createElement('label');
-//                 label.style.cursor = 'pointer';
-//                 const input = document.createElement('input');
-//                 input.type = 'checkbox';
-//                 input.value = char;
-//                 input.className = 'kana-checkbox';
-//                 input.addEventListener('change', updateAllFurigana);
-
-//                 label.appendChild(input);
-//                 label.appendChild(document.createTextNode(char));
-//                 td.appendChild(label);
-//             }
-//             tr.appendChild(td);
-//         }
-//         table.appendChild(tr);
-//     });
-
-//     kanaArea.appendChild(table);
-// }
-
-
 function updateAllFurigana() {
     const storedKana = JSON.parse(localStorage.getItem(kanaKey) || '{}');
     const savedKana = new Set(storedKana.kanaChecked || []);
@@ -199,7 +145,7 @@ function updateAllFurigana() {
             const spans = container.querySelectorAll('span');
             spans.forEach(span => {
                 const ch = span.getAttribute('data-char');
-                const blank = [' ', '　', '~', '-'];
+                const blank = [' ', '　', '~', '-', '”', '"']; 
 
                 if (checkedKana.has(ch) || blank.includes(ch)) {
                     span.textContent = ch;
@@ -237,17 +183,22 @@ function checkFuriganaInput(input, correctChar) {
 
         checkedKana.add(correctChar);
 
-        localStorage.setItem(kanaKey, JSON.stringify({
-            kanaChecked: Array.from(checkedKana)
-        }));
+        // 既存データを残しつつ kanaChecked を更新
+        kana.kanaChecked = Array.from(checkedKana);
+
+        localStorage.setItem(kanaKey, JSON.stringify(kana));
+
         input.blur();
         showToast(`「${correctChar}」を追加しました`);
         updateAllFurigana();
 
         loadKanaSelectors('checkedOnly');
-        document.getElementById('kanaSelectors').style.display = 'inline-block';
+        if (document.getElementById('kanaSelectors').dataset.display == '1') {
+            document.getElementById('kanaSelectors').style.display = 'inline-block';
+        }
     }
 }
+
 
 
 // チェックボックス状態を復元

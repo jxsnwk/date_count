@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <title>KP用：50音表</title>
-  <link rel="stylesheet" href="../kit/assets/css/font.css">
-  <link rel="stylesheet" href="../kaidoku/assets/css/style.css">
-  <script src="../kaidoku/assets/js/data/nodata.js"></script>
-  <script src="../kaidoku/assets/js/kana.js"></script>
-  <script src="../kaidoku/assets/js/inout.js"></script>
-  <script src="../kaidoku/assets/js/app.js"></script>
+  <link rel="stylesheet" href="../../assets/kit/css/font.css">
+  <link rel="stylesheet" href="../../assets/kaidoku/css/style.css">
+  <script src="../../assets/kaidoku/data/nodata.js"></script>
+  <script src="../../assets/kaidoku/js/kana.js"></script>
+  <script src="../../assets/kaidoku/js/inout.js"></script>
+  <script src="../../assets/kaidoku/js/app.js"></script>
   <script>
     function copyJson(button) {
       const row = button.closest('tr');
@@ -23,10 +23,6 @@
 
     // ページ読み込み時
     window.onload = () => {
-      // 50音表表示
-      const kanaArea = document.getElementById('kanaSelectors');
-      kanaArea.style.display = 'inline-block';
-
       // JSON列を埋める
       const rows = document.querySelectorAll("#kibanTable tbody tr");
       rows.forEach(row => {
@@ -46,7 +42,7 @@
   <div id="toast" style="display: none;"></div>
   <h2>KP用：50音表</h2>
 
-  <div id="kanaSelectors" class="kana-selector"></div>
+  <div id="kanaSelectors" class="kana-selector" data-change="1" data-checked="1" data-display="1"></div>
   <br>
   <button style="width: 30%; margin: 10px; padding:10px 20px" onclick="copyToJson('kana')">50音表コピー</button>
   <br><br>
@@ -61,7 +57,7 @@
 
 
 
-  <h2>KP用：魔術基盤</h2>
+  <h2>KP用：魔術基板</h2>
 
   <table id="kibanTable" border="1" style="border-collapse: collapse; width: 100%;">
     <thead>
@@ -74,7 +70,7 @@
     </thead>
     <tbody>
       <tr>
-        <td>ゴトーの試作基板</td>
+        <td>試作基板</td>
         <td>QkpfPy2N</td>
         <td></td>
         <td><button onclick="copyJson(this)">コピー</button></td>
@@ -128,7 +124,7 @@
         <td><button onclick="copyJson(this)">コピー</button></td>
       </tr>
       <tr>
-        <td>牢屋の錠</td>
+        <td>予備の基板</td>
         <td>t3swh6PF</td>
         <td></td>
         <td><button onclick="copyJson(this)">コピー</button></td>

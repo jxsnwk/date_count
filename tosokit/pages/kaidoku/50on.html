@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <title>50音表</title>
-  <link rel="stylesheet" href="../kit/assets/css/font.css">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/data/nodata.js"></script>
-  <script src="assets/js/kana.js"></script>
-  <script src="assets/js/inout.js"></script>
-  <script src="assets/js/app.js"></script>
+  <link rel="stylesheet" href="../../assets/kit/css/font.css">
+  <link rel="stylesheet" href="../../assets/kaidoku/css/style.css">
+  <script src="../../assets/kaidoku/data/nodata.js"></script>
+  <script src="../../assets/kaidoku/js/kana.js"></script>
+  <script src="../../assets/kaidoku/js/inout.js"></script>
+  <script src="../../assets/kaidoku/js/app.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       loadKanaSelectors('checkedOnly');
@@ -32,7 +32,7 @@
     </span>
   </h2>
 
-  <div id="kanaSelectors" class="kana-selector"></div>
+  <div id="kanaSelectors" class="kana-selector" data-checked="1" data-display="1"></div>
 
   <div id="allPages"></div>
 

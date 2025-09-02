@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>腕輪</title>
+  <link rel="stylesheet" href="../../../assets/kit/css/font.css">
+  <link rel="stylesheet" href="../../../assets/kaidoku/css/style.css">
+  <script src="../../../assets/kaidoku/data/9udewa.js"></script>
+  <script src="../../../assets/kaidoku/js/kana.js"></script>
+  <script src="../../../assets/kaidoku/js/inout.js"></script>
+  <script src="../../../assets/kaidoku/js/app.js"></script>
+  <style>
+    .memo-area, .line-translation {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="toast" style="display: none;"></div>
+  <h2>腕輪
+    <span class="help-icon">
+      ？
+      <span class="tooltip">
+        文字の読み仮名が1文字ずつ入力できるようになっています。<br>
+        入力内容が合っていた場合、他の同じ文字にも読み仮名が反映されます。<br>
+      </span>
+    </span>
+  </h2>
+
+  <div id="kanaSelectors" class="kana-selector"></div>
+
+  <div style="margin-bottom: 20px;">
+  </div>
+
+  <div id="allPages"></div>
+
+</body>
+
+</html>

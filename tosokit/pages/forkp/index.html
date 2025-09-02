@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>補助資料</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      height: 100vh;
+      font-family: sans-serif;
+    }
+
+    /* 左メニュー */
+    #menu {
+      width: 200px;
+      background-color: #f0f0f0;
+      padding: 1rem;
+      box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    #menu a {
+      display: block;
+      margin: 2px 0;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    #menu a:hover {
+      color: #007bff;
+    }
+
+    /* 右iframe */
+    #contentFrame {
+      flex-grow: 1;
+      border: none;
+      height: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 左メニューバー -->
+  <div id="menu">
+
+    <a href="../forkp/forkp.html" target="contentFrame">KP補助資料</a>
+    <br>
+    <br>
+    <a href="../kaidoku/index.html" target="_blank">PL用補助資料(別窓)</a>
+    <br>
+    <a href="../kaidoku/50on.html" target="contentFrame">50音表</a>
+    <a href="../kaidoku/udewa.html" target="contentFrame">腕輪</a>
+    <br>
+    <a href="../kaidoku/momo.html" target="contentFrame">ふんふぶら</a>
+    <a href="../kaidoku/bunkai.html" target="contentFrame">魔術基板分解</a>
+    <br>
+    <a href="../kaidoku/sekihi.html" target="contentFrame">石碑</a>
+    <br>
+    <a href="../kit/index.html" target="contentFrame">例のあれキット</a><br>
+    <br>
+  </div>
+
+  <!-- 右カラム iframe -->
+  <iframe id="contentFrame" name="contentFrame" src="../forkp/forkp.html"></iframe>
+
+</body>
+
+</html>

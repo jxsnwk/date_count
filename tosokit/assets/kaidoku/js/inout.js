@@ -1,12 +1,23 @@
 // ローカルストレージに全保存
 function saveAll() {
+
+    // 直前のローカル保存値を取得（無ければ {} ）
+    const prevKana = JSON.parse(localStorage.getItem(kanaKey) || '{}');
+
+    // いま画面に 50音チェックボックスが描画されているか？
+    const allKanaInputs = document.querySelectorAll('.kana-checkbox');
+
+    // チェックボックスが存在するなら DOM を真実とする。存在しないなら前回値を維持する
+    const kanaChecked = (allKanaInputs.length > 0)
+        ? Array.from(document.querySelectorAll('.kana-checkbox:checked')).map(cb => cb.value)
+        : (prevKana.kanaChecked || []);
+
     const kana = {
-        kanaOverwriteMode: false, // ローカルにはfalseで保存
-        kanaChecked: Array.from(document.querySelectorAll('.kana-checkbox:checked')).map(cb => cb.value),
+        kanaOverwriteMode: false, // ローカルには false で保存
+        kanaChecked
     };
 
     localStorage.setItem(kanaKey, JSON.stringify(kana));
-
     const data = {
         viewPassOverwriteMode: false, // ローカルにはfalseで保存
         pages: pagesData.map(({ page, text, pass }) => {
@@ -47,9 +58,10 @@ function loadAll() {
 }
 
 // ストレージと画面を初期化
-function clearStorage() {
+function clearStorage(mode="page") {
     if (confirm('すべてのデータを削除しますか？')) {
         localStorage.removeItem(pageKey); // ページ別データのみ削除
+        if (mode=="all"){
         localStorage.removeItem(kanaKey);
 
         // グローバル変数 kanaChecked がある場合は初期化
@@ -57,6 +69,7 @@ function clearStorage() {
             for (const key in kanaChecked) {
                 delete kanaChecked[key];
             }
+        }
         }
 
         // 再描画
@@ -75,6 +88,8 @@ function exportToJson() {
     const data = localStorage.getItem(pageKey);
 
     let allJson = Object.assign(JSON.parse(kana), JSON.parse(data));
+    allJson.kanaOverwriteMode = true;
+    allJson.viewPassOverwriteMode = true;
 
     const saveData = JSON.stringify(allJson, null, 2);
     const blob = new Blob([saveData], { type: 'application/json' });
@@ -124,12 +139,30 @@ function loadFromFile() {
             const data = JSON.parse(event.target.result);
 
             // --- kanaChecked（50音チェック）の反映 ---
-            let kanaData = (data.kanaOverwriteMode === true) ? data : JSON.parse(localStorage.getItem(kanaKey) || '[]');
-            updatekanaChecked(kanaData);
-
+            let kanaData;
+            const localKana = JSON.parse(localStorage.getItem(kanaKey) || '{}');
+            kanaData = localKana;
             if (data.kanaOverwriteMode === true) {
+                // ローカルの kanaChecked を取得
+                const localChecked = Array.isArray(localKana.kanaChecked) ? localKana.kanaChecked : [];
+                // ファイル側の kanaChecked を取得
+                const fileChecked = Array.isArray(data.kanaChecked) ? data.kanaChecked : [];
+
+                // 両方をマージして重複排除
+                const mergedChecked = Array.from(new Set([...localChecked, ...fileChecked]));
+
+                kanaData = {
+                    kanaOverwriteMode: true,
+                    kanaChecked: mergedChecked
+                };
                 showToast('50音チェックを読み込みました。');
+                // マージ後の kana を保存
+                localStorage.setItem(kanaKey, JSON.stringify({
+                    kanaOverwriteMode: false, // ローカル保存時は false
+                    kanaChecked: kanaData.kanaChecked
+                }));
             }
+            updatekanaChecked(kanaData);
 
             // --- 従来どおり全上書き ---
             updatePageContents(data);
@@ -164,11 +197,33 @@ function loadFromForm() {
     }
 
     // --- kanaChecked（50音チェック）の反映 ---
-    let kanaData = (data.kanaOverwriteMode === true) ? data : JSON.parse(localStorage.getItem(kanaKey) || '[]');
+    let kanaData;
+    const localKana = JSON.parse(localStorage.getItem(kanaKey) || '{}');
+    kanaData = localKana;
+    if (data.kanaOverwriteMode === true) {
+        // ローカルの kanaChecked を取得
+        const localChecked = Array.isArray(localKana.kanaChecked) ? localKana.kanaChecked : [];
+        // ファイル側の kanaChecked を取得
+        const fileChecked = Array.isArray(data.kanaChecked) ? data.kanaChecked : [];
+
+        // 両方をマージして重複排除
+        const mergedChecked = Array.from(new Set([...localChecked, ...fileChecked]));
+        debugger;
+
+        kanaData = {
+            kanaOverwriteMode: true,
+            kanaChecked: mergedChecked
+        };
+    }
     updatekanaChecked(kanaData);
     // --- kanaOverwriteMode = true の場合、kanaChecked のみ上書きで終了 ---
     if (kanaData.kanaOverwriteMode === true) {
         showToast('50音チェックのみを反映しました。');
+        // マージ後の kana を保存
+        localStorage.setItem(kanaKey, JSON.stringify({
+            kanaOverwriteMode: false, // ローカル保存時は false
+            kanaChecked: kanaData.kanaChecked
+        }));
         return;
     }
 

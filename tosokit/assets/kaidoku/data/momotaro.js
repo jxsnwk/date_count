@@ -19,7 +19,7 @@ const pagesData = [
 -どんぶらこ どんぶらこ-\n
 \n
 ~い~`,
-    image: "assets/img/momotaro/01p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/01p桃太郎.png"
   },
   {
     page: 2,
@@ -32,7 +32,7 @@ const pagesData = [
 いらだ ぱう ら ふんふかび-\n
 \n
 ~ど~`,
-    image: "assets/img/momotaro/02p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/02p桃太郎.png"
   },
   {
     page: 3,
@@ -46,7 +46,7 @@ const pagesData = [
 ふんふぶら くるた ぞす\n
 \n
 ~み~`,
-    image: "assets/img/momotaro/03p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/03p桃太郎.png"
   },
   {
     page: 4,
@@ -59,7 +59,7 @@ const pagesData = [
 くみる み たどまみる えびる-\n
 \n
 ~ほ~`,
-    image: "assets/img/momotaro/04p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/04p桃太郎.png"
   },
   {
     page: 5,
@@ -73,7 +73,7 @@ const pagesData = [
 くみる み たどまみる えびる-\n
 \n
 ~ふ~`,
-    image: "assets/img/momotaro/05p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/05p桃太郎.png"
   },
   {
     page: 6,
@@ -87,7 +87,7 @@ const pagesData = [
 くみる み たどまみる えびる-\n
 \n
 ~む~`,
-    image: "assets/img/momotaro/06p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/06p桃太郎.png"
   },
   {
     page: 7,
@@ -96,7 +96,7 @@ const pagesData = [
 へいいん おおぐ べら えびる ぎあざ\n
 \n
 ~せ~`,
-    image: "assets/img/momotaro/07p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/07p桃太郎.png"
   },
   {
     page: 8,
@@ -107,7 +107,7 @@ const pagesData = [
 たどまみる ぞす かび-\n
 \n
 ~や~`,
-    image: "assets/img/momotaro/08p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/08p桃太郎.png"
   },
   {
     page: 9,
@@ -117,7 +117,7 @@ const pagesData = [
 ふんふぶら くと えふろ いば ざ えびる\n
 \n
 ~こ~`,
-    image: "assets/img/momotaro/09p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/09p桃太郎.png"
   },
   {
     page: 10,
@@ -128,7 +128,7 @@ const pagesData = [
 ざ ふんふぶら\n
 \n
 ~いぜ~`,
-    image: "assets/img/momotaro/10p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/10p桃太郎.png"
   },
   {
     page: 11,
@@ -139,6 +139,6 @@ const pagesData = [
 どんえん\n
 \n
 ~いい~`,
-    image: "assets/img/momotaro/11p桃太郎.png"
+    image: "../../assets/kaidoku/img/momotaro/11p桃太郎.png"
   },
 ];
