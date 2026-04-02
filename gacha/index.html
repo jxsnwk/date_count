@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ガチャ — Tarot Collection</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>IMODARCA GACHA</h1>
+  </header>
+
+  <main>
+    <section id="gacha-section" class="panel">
+      <div class="gacha-area">
+        <div id="result" class="result">
+          <div class="result-img" id="result-img">?</div>
+          <div class="result-info">
+            <div id="result-name">---</div>
+            <div id="result-rarity">---</div>
+          </div>
+        </div>
+
+        <button id="draw-btn" class="draw">ガチャを引く</button>
+        <div class="meta">
+          <div>コンプリート率: <span id="progress-text">0%</span></div>
+          <div class="progress"><div id="progress-bar" class="bar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <aside class="history">
+        <h2>履歴</h2>
+        <ul id="history-list"></ul>
+        <button id="reset-btn" class="reset">図鑑をリセット</button>
+      </aside>
+    </section>
+  </main>
+
+  <section id="library-section" class="panel">
+    <h2>図鑑</h2>
+    <div id="library-grid" class="grid"></div>
+  </section>
+
+  <script src="data/characters.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

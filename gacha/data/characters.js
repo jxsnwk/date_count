@@ -1,0 +1,25 @@
+// Fallback JS data for environments where fetch('data/characters.json') fails (e.g. file://)
+window._gacha_characters = [
+    { "id": "ch001", "name": "0.愚者 (The Fool)", "rarity": "SR", "img": "assets/images/characters/ch001.png", "description": "自由な旅人", "weight": 1 },
+    { "id": "ch002", "name": "1.魔術師 (The Magician)", "rarity": "SR", "img": "assets/images/characters/ch002.png", "description": "意志の具現者", "weight": 1 },
+    { "id": "ch003", "name": "2.女教皇 (The High Priestess)", "rarity": "SR", "img": "assets/images/characters/ch003.png", "description": "直観の守り手", "weight": 1 },
+    { "id": "ch004", "name": "3.女帝 (The Empress)", "rarity": "SR", "img": "assets/images/characters/ch004.png", "description": "豊穣の象徴", "weight": 1 },
+    { "id": "ch005", "name": "4.皇帝 (The Emperor)", "rarity": "SR", "img": "assets/images/characters/ch005.png", "description": "統率者", "weight": 1 },
+    { "id": "ch006", "name": "5.教皇 (The Hierophant)", "rarity": "SR", "img": "assets/images/characters/ch006.png", "description": "伝統の導き手", "weight": 1 },
+    { "id": "ch007", "name": "6.恋人 (The Lovers)", "rarity": "SR", "img": "assets/images/characters/ch007.png", "description": "選択と絆", "weight": 1 },
+    { "id": "ch008", "name": "7.戦車 (The Chariot)", "rarity": "SR", "img": "assets/images/characters/ch008.png", "description": "勝利への推進力", "weight": 1 },
+    { "id": "ch009", "name": "8.力 (Strength)", "rarity": "SR", "img": "assets/images/characters/ch009.png", "description": "勇気と優しさ", "weight": 1 },
+    { "id": "ch010", "name": "9.隠者 (The Hermit)", "rarity": "SR", "img": "assets/images/characters/ch010.png", "description": "内省の導き手", "weight": 1 },
+    { "id": "ch011", "name": "10.運命の輪 (Wheel of Fortune)", "rarity": "SR", "img": "assets/images/characters/ch011.png", "description": "巡る運命", "weight": 1 },
+    { "id": "ch012", "name": "11.正義 (Justice)", "rarity": "SR", "img": "assets/images/characters/ch012.png", "description": "公平と因果", "weight": 1 },
+    { "id": "ch013", "name": "12.吊るされた男 (The Hanged Man)", "rarity": "SR", "img": "assets/images/characters/ch013.png", "description": "視点の転換", "weight": 1 },
+    { "id": "ch014", "name": "13.死神 (Death)", "rarity": "SR", "img": "assets/images/characters/ch014.png", "description": "終わりと再生", "weight": 1 },
+    { "id": "ch015", "name": "14.節制 (Temperance)", "rarity": "SR", "img": "assets/images/characters/ch015.png", "description": "調和と節度", "weight": 1 },
+    { "id": "ch016", "name": "15.悪魔 (The Devil)", "rarity": "SR", "img": "assets/images/characters/ch016.png", "description": "束縛と誘惑", "weight": 1 },
+    { "id": "ch017", "name": "16.塔 (The Tower)", "rarity": "SR", "img": "assets/images/characters/ch017.png", "description": "崩壊と刷新", "weight": 1 },
+    { "id": "ch018", "name": "17.星 (The Star)", "rarity": "SR", "img": "assets/images/characters/ch018.png", "description": "希望と癒し", "weight": 1 },
+    { "id": "ch019", "name": "18.月 (The Moon)", "rarity": "SR", "img": "assets/images/characters/ch019.png", "description": "潜在と幻想", "weight": 1 },
+    { "id": "ch020", "name": "19.太陽 (The Sun)", "rarity": "SR", "img": "assets/images/characters/ch020.png", "description": "成功と喜び", "weight": 1 },
+    { "id": "ch021", "name": "20.審判 (Judgement)", "rarity": "SR", "img": "assets/images/characters/ch021.png", "description": "目覚めと評価", "weight": 1 },
+    { "id": "ch022", "name": "21.世界 (The World)", "rarity": "SR", "img": "assets/images/characters/ch022.png", "description": "完成と統合", "weight": 1 }
+];
