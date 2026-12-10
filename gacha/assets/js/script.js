@@ -8,11 +8,37 @@
   let characters = [];
 
   const el = id=>document.getElementById(id);
+  const THEME_KEY = 'gacha_theme';
 
   const state = {
     history: JSON.parse(localStorage.getItem(STORAGE_HISTORY) || '[]'),
     collection: JSON.parse(localStorage.getItem(STORAGE_COLLECTION) || '{}')
   };
+
+  let completeShown = false;
+
+  function escapeHtml(str){
+    return String(str)
+      .replace(/&/g,'&amp;')
+      .replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;')
+      .replace(/'/g,'&#39;');
+  }
+
+  function textToHtml(s){
+    if(s==null) return '';
+    // convert literal "\\n" sequences to actual newlines
+    s = String(s).replace(/\\n/g,'\n');
+    // split at first newline - text after newline becomes subtext with smaller styling
+    const parts = s.split('\n');
+    const head = escapeHtml(parts[0]||'');
+    if(parts.length>1){
+      const rest = parts.slice(1).map(escapeHtml).join('<br>');
+      return head + '<br><span class="subtext">' + rest + '</span>';
+    }
+    return head;
+  }
 
   function saveState(){
     localStorage.setItem(STORAGE_HISTORY, JSON.stringify(state.history));
@@ -20,18 +46,13 @@
   }
 
   function loadData(){
-    // Prefer JS-included data when available (works with file://). Otherwise fetch JSON.
+    // Use JS-included data (works with file://). Do not fetch JSON.
     if(window && window._gacha_characters && Array.isArray(window._gacha_characters)){
       characters = window._gacha_characters;
       renderAll();
       return Promise.resolve();
     }
-    return fetch(DATA_PATH)
-      .then(r=>{
-        if(!r.ok) throw new Error('network response not ok');
-        return r.json();
-      })
-      .then(d=>{ characters = d; renderAll(); });
+    return Promise.reject(new Error('characters.js not found'));
   }
 
   function pickWeighted(){
@@ -59,9 +80,15 @@
   }
 
   function renderResult(item){
-    el('result-img').textContent = item.img? '': '?';
-    // show name/rarity
-    el('result-name').textContent = item.name;
+    const ri = el('result-img'); ri.innerHTML = '';
+    if(item.img){
+      const im = document.createElement('img'); im.src = item.img; im.alt = item.name;
+      ri.appendChild(im);
+    } else {
+      ri.textContent = '?';
+    }
+    // show name/rarity (allow \n in text)
+    el('result-name').innerHTML = textToHtml(item.name);
     el('result-rarity').textContent = item.rarity;
   }
 
@@ -81,13 +108,17 @@
       const card = document.createElement('div'); card.className='card';
       const thumb = document.createElement('div'); thumb.className='thumb';
       if(state.collection[c.id] && state.collection[c.id].obtained){
-        thumb.textContent = '';
-        // if images available, we could create img element; for now show name initials
-        thumb.textContent = c.name.slice(0,2);
+        if(c.img){
+          const im = document.createElement('img'); im.src = c.img; im.alt = c.name;
+          thumb.appendChild(im);
+        } else {
+          thumb.textContent = c.name.slice(0,2);
+        }
       } else {
         thumb.textContent = '?';
       }
-      const name = document.createElement('div'); name.textContent = c.name;
+      const name = document.createElement('div'); name.className = 'card-name';
+      name.innerHTML = textToHtml(c.name);
       const rarity = document.createElement('div'); rarity.className='rarity'; rarity.textContent = c.rarity;
       card.appendChild(thumb); card.appendChild(name); card.appendChild(rarity);
       grid.appendChild(card);
@@ -100,12 +131,52 @@
     const pct = total? Math.round((obtained/total)*1000)/10 : 0;
     el('progress-text').textContent = pct + '%';
     el('progress-bar').style.width = pct + '%';
+    if(pct >= 100 && !completeShown){
+      completeShown = true;
+      showToast('🎊 コンプリートおめでとう', {type:'success', duration:5000});
+    }
+  }
+  // toast (reusable top-right transient messages)
+  function showToast(message, opts){
+    opts = opts || {};
+    const duration = typeof opts.duration === 'number' ? opts.duration : 4000;
+    const type = opts.type || 'info';
+    let container = document.querySelector('.toast-container');
+    if(!container){
+      container = document.createElement('div'); container.className = 'toast-container';
+      document.body.appendChild(container);
+    }
+    const t = document.createElement('div'); t.className = 'toast toast-' + type;
+    t.innerHTML = '<div class="toast-message">'+ escapeHtml(message) +'</div>' + (opts.dismiss? '<button class="toast-close">×</button>': '');
+    container.appendChild(t);
+    // trigger CSS enter transition
+    // force reflow then add show class
+    void t.offsetWidth;
+    t.classList.add('toast-show');
+
+    function removeToast(el){
+      if(!el) return;
+      el.classList.remove('toast-show');
+      // remove after transition
+      el.addEventListener('transitionend', function cb(){ if(el && el.parentNode) el.parentNode.removeChild(el); el.removeEventListener('transitionend', cb); });
+    }
+
+    // allow click to dismiss
+    t.addEventListener('click', ()=>{ removeToast(t); });
+    if(opts.dismiss){
+      const btn = t.querySelector('.toast-close');
+      if(btn) btn.addEventListener('click', (e)=>{ e.stopPropagation(); removeToast(t); });
+    }
+    // auto remove after duration
+    setTimeout(()=>{ removeToast(t); }, duration);
+    return t;
   }
 
   function resetAll(){
     if(!confirm('図鑑と履歴をリセットしますか？')) return;
     state.history = []; state.collection = {};
     saveState(); renderAll();
+    completeShown = false;
   }
 
   function renderAll(){ renderHistory(); renderLibrary(); renderProgress(); }
@@ -113,10 +184,32 @@
   // Tab handling
   // init
   document.addEventListener('DOMContentLoaded', ()=>{
+    // theme init
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    if(savedTheme === 'dark') document.body.setAttribute('data-theme','dark');
+    const themeBtn = el('theme-toggle');
+    if(themeBtn){
+      themeBtn.addEventListener('click', ()=>{
+        const isDark = document.body.getAttribute('data-theme') === 'dark';
+        if(isDark){
+          document.body.removeAttribute('data-theme');
+          localStorage.removeItem(THEME_KEY);
+          themeBtn.setAttribute('aria-pressed','false');
+          themeBtn.textContent = '🌙';
+        } else {
+          document.body.setAttribute('data-theme','dark');
+          localStorage.setItem(THEME_KEY,'dark');
+          themeBtn.setAttribute('aria-pressed','true');
+          themeBtn.textContent = '☀️';
+        }
+      });
+      // reflect initial state
+      if(document.body.getAttribute('data-theme') === 'dark'){ themeBtn.setAttribute('aria-pressed','true'); themeBtn.textContent='☀️'; }
+    }
     el('draw-btn').disabled = true;
     el('draw-btn').addEventListener('click', ()=>doDraw());
     el('reset-btn').addEventListener('click', resetAll);
-    loadData().then(()=>{ el('draw-btn').disabled = false; }).catch(e=>{ console.error(e); alert('characters.json の読み込みに失敗しました。'); });
+    loadData().then(()=>{ el('draw-btn').disabled = false; }).catch(e=>{ console.error(e); alert('characters.js の読み込みに失敗しました。'); });
   });
 
 })();

@@ -1,0 +1,298 @@
+:root {
+    --accent: #6b5b95;
+    --rare: #f39c12;
+    --bg: #f6f6f6
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, 'Hiragino Kaku Gothic ProN', Meiryo, Arial;
+    margin: 0;
+    background: var(--bg);
+    color: #222
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: white;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .05)
+}
+
+.controls .tab {
+    margin-left: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+    background: transparent;
+    cursor: pointer
+}
+
+.controls .tab.active {
+    background: var(--accent);
+    color: white
+}
+
+main {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    align-items: flex-start;
+}
+
+.panel {
+    flex: 1;
+    display: flex;
+    gap: 16px;
+}
+
+#library-section {
+    padding: 16px;
+}
+
+#library-section.panel {
+    display: block;
+}
+
+.gacha-area {
+    flex: 2;
+    background: white;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.history {
+    width: 300px;
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .04)
+}
+
+.result {
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.result-img {
+    width: 140px;
+    height: 140px;
+    border-radius: 8px;
+    background: #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin: auto;
+}
+
+.result-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.result-info {
+    font-weight: 600;
+    text-align: center;
+}
+
+.draw {
+    display: block;
+    margin: 12px auto;
+    padding: 14px 18px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.meta {
+    margin-top: 8px
+}
+
+.progress {
+    background: #e6e6e6;
+    height: 12px;
+    border-radius: 8px;
+    width: 60vw;
+    margin: auto;
+}
+
+.bar {
+    height: 100%;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--accent), #b39ddb)
+}
+
+.history h2 {
+    margin: 10px 0 8px 0
+}
+
+#history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px;
+    overflow: auto
+}
+
+#history-list li {
+    padding: 6px 4px;
+    border-bottom: 1px solid #f1f1f1;
+    font-size: 0.7rem;
+}
+
+.reset {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor: pointer
+}
+
+.hidden {
+    display: none
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    padding: 12px 8px;
+    justify-content: start;
+}
+
+.card {
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 140px;
+}
+
+.card .thumb {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #eee;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+
+.card .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.rarity {
+    font-size: 12px;
+    color: #666;
+    margin-top: 6px
+}
+
+header h1 {
+    margin: 0
+}
+
+@media (max-width:500px) {
+    main {
+        flex-direction: column;
+    }
+
+    #gacha-section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .history {
+        width: 90vw;
+        order: 2;
+    }
+
+    .gacha-area {
+        width: 90vw;
+        align-items: center;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        justify-content: center;
+    }
+
+    .card {
+        margin: auto;
+        width: calc(100% - 6px)
+    }
+
+}
+
+/* toast container (top-right) */
+.toast-container{
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 99999;
+}
+.toast{
+    background: #fff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+.toast .toast-message{font-weight:600}
+.toast-info{border-left:4px solid #6b5b95}
+.toast-success{border-left:4px solid #6b5b95}
+.toast-error{border-left:4px solid #f94144}
+.toast-close{background:transparent;border:none;cursor:pointer;font-size:14px}
+
+/* enter from right */
+.toast{
+    transform: translateX(12px);
+    opacity: 0;
+    transition: transform 320ms cubic-bezier(.2,.9,.2,1), opacity 320ms ease;
+    will-change: transform, opacity;
+}
+.toast-show{
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* subtext after newline */
+.subtext{font-size:0.82em;color:#666;display:block;margin-top:4px}
+
