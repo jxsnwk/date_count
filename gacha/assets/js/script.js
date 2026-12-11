@@ -123,11 +123,20 @@
       card.appendChild(thumb); card.appendChild(name); card.appendChild(rarity);
       grid.appendChild(card);
     }
+    if(characters.length && characters.every(c=>state.collection[c.id] && state.collection[c.id].obtained)){
+      const bonusCard = document.createElement('button');
+      bonusCard.type = 'button';
+      bonusCard.className = 'card bonus-card';
+      bonusCard.setAttribute('aria-haspopup', 'dialog');
+      bonusCard.innerHTML = '<span class="thumb">🎁</span><span class="card-name">おまけ</span>';
+      bonusCard.addEventListener('click', ()=>el('bonus-modal').showModal());
+      grid.appendChild(bonusCard);
+    }
   }
 
   function renderProgress(){
     const total = characters.length;
-    const obtained = Object.keys(state.collection).filter(id=>state.collection[id].obtained).length;
+    const obtained = characters.filter(c=>state.collection[c.id] && state.collection[c.id].obtained).length;
     const pct = total? Math.round((obtained/total)*1000)/10 : 0;
     el('progress-text').textContent = pct + '%';
     el('progress-bar').style.width = pct + '%';
@@ -209,6 +218,7 @@
     el('draw-btn').disabled = true;
     el('draw-btn').addEventListener('click', ()=>doDraw());
     el('reset-btn').addEventListener('click', resetAll);
+    el('bonus-modal-close').addEventListener('click', ()=>el('bonus-modal').close());
     loadData().then(()=>{ el('draw-btn').disabled = false; }).catch(e=>{ console.error(e); alert('characters.js の読み込みに失敗しました。'); });
   });
 

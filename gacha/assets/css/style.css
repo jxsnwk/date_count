@@ -202,6 +202,56 @@ body[data-theme="dark"] #history-list li {
     width: 140px;
 }
 
+.bonus-card {
+    color: var(--text);
+    font: inherit;
+    border: 0;
+    cursor: pointer;
+}
+
+.bonus-card:hover {
+    outline: 2px solid var(--accent);
+}
+
+.bonus-modal {
+    position: relative;
+    max-width: min(90vw, 800px);
+    max-height: 90vh;
+    padding: 40px 12px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--card-bg);
+}
+
+.bonus-modal::backdrop {
+    background: rgba(0, 0, 0, .7);
+}
+
+.bonus-art {
+    display: block;
+    max-width: 100%;
+}
+
+.bonus-art img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(90vh - 68px);
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.bonus-modal-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
 .card .thumb {
     width: 100%;
     aspect-ratio: 1 / 1;
