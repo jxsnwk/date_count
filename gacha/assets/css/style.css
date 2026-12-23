@@ -214,11 +214,7 @@ body[data-theme="dark"] #history-list li {
 }
 
 .bonus-modal {
-    position: fixed;
-    inset: 0;
     margin: auto;
-    width: fit-content;
-    height: fit-content;
     max-width: calc(100vw - 16px);
     max-height: calc(100vh - 16px);
     max-height: calc(100svh - 16px);

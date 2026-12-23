@@ -230,8 +230,8 @@
     if(now < bonusCelebrationNextAt) return;
     bonusCelebrationNextAt = now + 400;
 
-    // クリック座標をパーティクルの発生位置として使用する。
-    const origin = {x:event.clientX, y:event.clientY};
+    // Party.jsが使うページ座標で、クリック位置からパーティクルを発生させる。
+    const origin = {x:event.pageX, y:event.pageY};
 
     // 配列を先頭から確認し、確率を累積した範囲内にランダム値が入った項目を選ぶ。
     let cumulativeProbability = 0;
