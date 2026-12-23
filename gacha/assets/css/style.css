@@ -214,11 +214,14 @@ body[data-theme="dark"] #history-list li {
 }
 
 .bonus-modal {
-    position: relative;
+    position: fixed;
+    inset: 0;
     margin: auto;
-    max-width: min(90vw, 800px);
+    width: fit-content;
+    height: fit-content;
+    max-width: calc(100vw - 16px);
     max-height: calc(100vh - 16px);
-    max-height: calc(100dvh - 16px);
+    max-height: calc(100svh - 16px);
     overflow: hidden;
     padding: 40px 12px 12px;
     border: 0;
@@ -238,8 +241,8 @@ body[data-theme="dark"] #history-list li {
 .bonus-art img {
     display: block;
     max-width: 100%;
-    max-height: calc(100vh - 88px);
-    max-height: calc(100dvh - 88px);
+    max-height: calc(100vh - 84px);
+    max-height: calc(100svh - 84px);
     margin-inline: auto;
     object-fit: contain;
 }
